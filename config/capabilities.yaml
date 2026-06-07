@@ -1,0 +1,77 @@
+# Harness 能力注册表（结构化配置，非写死在 Python 里）
+# 路径可通过环境变量 HARNESS_CAPABILITIES_PATH 覆盖
+# 各能力 enabled: false 可热插拔关闭，无需改代码
+
+version: "1.0"
+
+tools:
+  - id: ping
+    description: Echo ping（冒烟测试）
+    module: harness.tools.builtins.ping:ping_tool
+    enabled: true
+    requires_sandbox: false
+    plan_markers:
+      - ping
+      - 工具 ping
+
+  - id: obsidian_catalog
+    description: 知识库元数据检索（标题/路径候选，Agentic RAG 第一轮）
+    module: harness.tools.obsidian_catalog:catalog
+    enabled: true
+    requires_sandbox: false
+    plan_markers: []
+    config:
+      vault_path: "${HARNESS_OBSIDIAN_VAULT}"
+
+  - id: obsidian_read_document
+    description: 按 vault 相对路径读取整篇笔记（内部 path，用户选编号即可）
+    module: harness.tools.obsidian_read:read_document
+    enabled: true
+    requires_sandbox: false
+    plan_markers: []
+    config:
+      vault_path: "${HARNESS_OBSIDIAN_VAULT}"
+
+  - id: obsidian_search
+    description: 在本地 Obsidian vault 中检索笔记（混合 RAG；默认走 rag_agent 子图）
+    module: harness.tools.obsidian_rag:search
+    enabled: true
+    requires_sandbox: false
+    # 仅 HARNESS_PLAN_MODE=rule|hybrid 时使用；默认 llm Plan 不依赖关键词
+    plan_markers:
+      - obsidian
+      - 知识库
+      - mysql
+      - sql
+    config:
+      vault_path: "${HARNESS_OBSIDIAN_VAULT}"
+      index_dir: "${HARNESS_OBSIDIAN_INDEX_DIR}"
+
+  - id: mysql_query
+    description: 只读查询本地 MySQL（结构化数仓）
+    module: harness.tools.mysql_warehouse:query
+    enabled: true
+    requires_sandbox: true
+    plan_markers:
+      - mysql
+      - 数据库
+      - 数仓
+      - sql
+      - 查表
+      - 查询数据
+    config:
+      host: "${HARNESS_MYSQL_HOST}"
+      port: "${HARNESS_MYSQL_PORT}"
+      user: "${HARNESS_MYSQL_USER}"
+      password: "${HARNESS_MYSQL_PASSWORD}"
+      database: "${HARNESS_MYSQL_DATABASE}"
+
+skills:
+  - id: echo_worker
+    description: 示例子 Worker
+    module: harness.skills.builtins.echo_worker:run
+    enabled: true
+    plan_markers:
+      - /worker
+      - echo_worker
+      - 委派

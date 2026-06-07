@@ -1,0 +1,20 @@
+[
+  {
+    "id": "dialogue_hello",
+    "user_message": "你好，介绍一下你自己",
+    "expect_route": "dialogue_only",
+    "expect_assistant_nonempty": true
+  },
+  {
+    "id": "tool_ping",
+    "user_message": "请调用工具 ping",
+    "expect_route": "need_tools",
+    "expect_event": "harness.tool.invoke"
+  },
+  {
+    "id": "worker_echo",
+    "user_message": "/worker echo_worker 测试",
+    "expect_route": "delegate",
+    "expect_substring": "echo_worker"
+  }
+]

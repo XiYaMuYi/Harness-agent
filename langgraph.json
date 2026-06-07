@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "harness_supervisor": "./harness/studio_entry.py:graph"
+  },
+  "env": ".env"
+}

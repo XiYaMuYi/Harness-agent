@@ -1,0 +1,1 @@
+"""Obsidian vault hybrid RAG (heading chunks + BM25/FTS + pgvector + rerank)."""

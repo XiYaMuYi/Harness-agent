@@ -1,0 +1,14 @@
+[
+  {
+    "id": "obsidian_route_rule",
+    "user_message": "帮我在知识库里搜简历",
+    "expect_route": "need_tools",
+    "expect_tool_id": "obsidian_search",
+    "expect_event": "harness.tool.invoke"
+  },
+  {
+    "id": "dialogue_greeting",
+    "user_message": "你好",
+    "expect_route": "dialogue_only"
+  }
+]

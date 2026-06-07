@@ -1,0 +1,25 @@
+# Environment variables
+.env
+.env.local
+
+# Python cache
+*.pyc
+__pycache__/
+.pytest_cache/
+
+# Data and Logs
+data/
+logs/
+*.db
+
+# LangGraph checkpoints / runtime state
+.langgraph_api/
+
+# Build artifacts
+harness_agent.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
